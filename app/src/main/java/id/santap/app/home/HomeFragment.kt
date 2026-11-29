@@ -13,10 +13,11 @@ import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.snackbar.Snackbar
-import id.santap.app.MainActivity
+import id.santap.app.MainNavigationDirections
 import id.santap.app.R
 import id.santap.app.databinding.FragmentHomeBinding
 import id.santap.app.messageRes
+import id.santap.app.navigation.navigateFrom
 import id.santap.core.domain.model.Resource
 import id.santap.core.ui.RestaurantAdapter
 import id.santap.core.ui.RestaurantItem
@@ -99,12 +100,12 @@ class HomeFragment : Fragment() {
     }
 
     private fun openDetail(item: RestaurantItem) {
-        val arguments = Bundle().apply { putString(MainActivity.ARG_RESTAURANT_ID, item.id) }
-        findNavController().navigate(R.id.navigation_detail, arguments)
+        findNavController().navigateFrom(R.id.navigation_home, MainNavigationDirections.actionGlobalDetail(item.id))
     }
 
     override fun onDestroyView() {
-        super.onDestroyView()
+        binding.rvRestaurant.adapter = null
         _binding = null
+        super.onDestroyView()
     }
 }

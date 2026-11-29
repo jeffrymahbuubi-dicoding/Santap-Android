@@ -80,7 +80,7 @@
                         android:gravity="center_vertical"
                         android:textAppearance="?attr/textAppearanceBodyLarge"
                         app:drawableStartCompat="@drawable/ic_star_24"
-                        app:drawableTint="?attr/colorPrimary" />
+                        app:drawableTint="?attr/colorTertiary" />
 
                     <TextView
                         android:id="@+id/tv_detail_categories"
@@ -198,15 +198,35 @@
 
     </LinearLayout>
 
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/btn_favorite"
+    <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
         android:layout_margin="@dimen/margin_screen"
-        android:alpha="0.38"
-        android:contentDescription="@string/favorite_add"
-        android:enabled="false"
-        app:srcCompat="@drawable/ic_favorite_border_24" />
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/btn_share"
+            style="@style/Widget.Material3.FloatingActionButton.Secondary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/space_medium"
+            android:alpha="0.38"
+            android:contentDescription="@string/share_restaurant"
+            android:enabled="false"
+            app:fabSize="mini"
+            app:srcCompat="@drawable/ic_share_24" />
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/btn_favorite"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:alpha="0.38"
+            android:contentDescription="@string/favorite_add"
+            android:enabled="false"
+            app:srcCompat="@drawable/ic_favorite_border_24" />
+
+    </LinearLayout>
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

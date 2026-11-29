@@ -17,7 +17,8 @@ data class RestaurantDetailUi(
     val reviews: List<ReviewItem>
 )
 
-data class ReviewItem(val name: String, val date: String, val text: String)
+/** [key] identifies a review across list updates: the API sends no review id, so name and date stand in for it. */
+data class ReviewItem(val key: String, val name: String, val date: String, val text: String)
 
 object RestaurantDetailUiMapper {
 
@@ -34,7 +35,9 @@ object RestaurantDetailUiMapper {
         description = input.description,
         foods = input.foods.joinOrDash("\n"),
         drinks = input.drinks.joinOrDash("\n"),
-        reviews = input.reviews.map { ReviewItem(name = it.name, date = it.date, text = it.review) }
+        reviews = input.reviews.map {
+            ReviewItem(key = "${it.name}|${it.date}", name = it.name, date = it.date, text = it.review)
+        }
     )
 
     private fun List<String>.joinOrDash(separator: String): String =

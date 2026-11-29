@@ -13,6 +13,9 @@
     <string name="action_retry">Coba lagi</string>
     <string name="favorite_add">Tambah ke favorit</string>
     <string name="favorite_remove">Hapus dari favorit</string>
+    <string name="share_restaurant">Bagikan restoran</string>
+    <string name="share_chooser_title">Bagikan lewat</string>
+    <string name="share_text">Ayo santap di %1$s, %2$s. Rating %3$s.</string>
     <string name="detail_location">%1$s · %2$s</string>
     <string name="heading_description">Deskripsi</string>
     <string name="heading_foods">Makanan</string>

@@ -29,7 +29,7 @@ class ReviewAdapter : ListAdapter<ReviewItem, ReviewAdapter.ViewHolder>(DIFF_CAL
 
     private companion object {
         val DIFF_CALLBACK = object : DiffUtil.ItemCallback<ReviewItem>() {
-            override fun areItemsTheSame(oldItem: ReviewItem, newItem: ReviewItem): Boolean = oldItem == newItem
+            override fun areItemsTheSame(oldItem: ReviewItem, newItem: ReviewItem): Boolean = oldItem.key == newItem.key
 
             override fun areContentsTheSame(oldItem: ReviewItem, newItem: ReviewItem): Boolean = oldItem == newItem
         }

@@ -1,5 +1,6 @@
 package id.santap.app.detail
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -7,8 +8,8 @@ import android.view.ViewGroup
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
+import androidx.navigation.fragment.navArgs
 import com.bumptech.glide.Glide
-import id.santap.app.MainActivity
 import id.santap.app.R
 import id.santap.app.databinding.FragmentDetailBinding
 import id.santap.app.messageRes
@@ -22,9 +23,9 @@ class DetailFragment : Fragment() {
     private var _binding: FragmentDetailBinding? = null
     private val binding get() = _binding!!
 
-    private val viewModel: DetailViewModel by viewModel {
-        parametersOf(requireArguments().getString(MainActivity.ARG_RESTAURANT_ID).orEmpty())
-    }
+    private val args: DetailFragmentArgs by navArgs()
+
+    private val viewModel: DetailViewModel by viewModel { parametersOf(args.restaurantId) }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentDetailBinding.inflate(inflater, container, false)
@@ -38,6 +39,7 @@ class DetailFragment : Fragment() {
 
         binding.toolbar.setNavigationOnClickListener { findNavController().navigateUp() }
         binding.btnFavorite.setOnClickListener { viewModel.toggleFavorite() }
+        binding.btnShare.setOnClickListener { shareRestaurant() }
         binding.btnRetry.setOnClickListener { viewModel.retry() }
 
         viewModel.detail.observe(viewLifecycleOwner) { render(it, reviewAdapter) }
@@ -48,8 +50,8 @@ class DetailFragment : Fragment() {
         val detail = (state as? Resource.Success)?.data
         binding.progressBar.isVisible = state is Resource.Loading
         binding.scrollContent.isVisible = detail != null
-        binding.btnFavorite.isEnabled = detail != null
-        binding.btnFavorite.alpha = if (detail != null) ENABLED_ALPHA else DISABLED_ALPHA
+        setActionEnabled(binding.btnFavorite, detail != null)
+        setActionEnabled(binding.btnShare, detail != null)
 
         val error = state as? Resource.Error
         binding.tvMessage.isVisible = error != null
@@ -57,6 +59,11 @@ class DetailFragment : Fragment() {
         error?.let { binding.tvMessage.setText(it.type.messageRes()) }
 
         detail?.let { bindDetail(it, reviewAdapter) }
+    }
+
+    private fun setActionEnabled(button: View, enabled: Boolean) {
+        button.isEnabled = enabled
+        button.alpha = if (enabled) ENABLED_ALPHA else DISABLED_ALPHA
     }
 
     private fun bindDetail(detail: RestaurantDetailUi, reviewAdapter: ReviewAdapter) {
@@ -82,13 +89,23 @@ class DetailFragment : Fragment() {
         binding.btnFavorite.contentDescription = getString(label)
     }
 
+    private fun shareRestaurant() {
+        val detail = (viewModel.detail.value as? Resource.Success)?.data ?: return
+        val send = Intent(Intent.ACTION_SEND)
+            .setType(SHARE_MIME_TYPE)
+            .putExtra(Intent.EXTRA_TEXT, getString(R.string.share_text, detail.name, detail.city, detail.rating))
+        startActivity(Intent.createChooser(send, getString(R.string.share_chooser_title)))
+    }
+
     override fun onDestroyView() {
-        super.onDestroyView()
+        binding.rvReview.adapter = null
         _binding = null
+        super.onDestroyView()
     }
 
     private companion object {
         const val ENABLED_ALPHA = 1f
         const val DISABLED_ALPHA = 0.38f
+        const val SHARE_MIME_TYPE = "text/plain"
     }
 }

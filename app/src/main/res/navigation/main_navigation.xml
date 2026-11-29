@@ -4,6 +4,10 @@
     android:id="@+id/main_navigation"
     app:startDestination="@id/navigation_home">
 
+    <action
+        android:id="@+id/action_global_detail"
+        app:destination="@id/navigation_detail" />
+
     <fragment
         android:id="@+id/navigation_home"
         android:name="id.santap.app.home.HomeFragment"

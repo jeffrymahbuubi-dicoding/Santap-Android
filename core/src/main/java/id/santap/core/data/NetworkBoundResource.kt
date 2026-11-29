@@ -31,10 +31,8 @@ abstract class NetworkBoundResource<ItemType, RemoteItemType> {
                 emitAll(streamCache())
             }
 
-            ApiResponse.Empty -> {
-                saveCallResult(emptyList())
-                emitAll(streamCache())
-            }
+            // An empty answer is not a reason to wipe the cache: whatever is stored stays and is shown.
+            ApiResponse.Empty -> emitAll(streamCache())
 
             is ApiResponse.Error -> emit(Resource.Error(response.type, cached.takeIf { it.isNotEmpty() }))
         }

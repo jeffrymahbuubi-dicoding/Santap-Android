@@ -1,5 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="brand">#FB923C</color>
-    <color name="on_brand">#1C1917</color>
+    <color name="santap_primary">#FFB599</color>
+    <color name="santap_on_primary">#5E1700</color>
+    <color name="santap_primary_container">#862500</color>
+    <color name="santap_on_primary_container">#FFDBCD</color>
+    <color name="santap_secondary">#E7BDB0</color>
+    <color name="santap_on_secondary">#442A20</color>
+    <color name="santap_secondary_container">#5D4035</color>
+    <color name="santap_on_secondary_container">#FFDBCE</color>
+    <color name="santap_tertiary">#D8C68D</color>
+    <color name="santap_on_tertiary">#3B2F05</color>
+    <color name="santap_tertiary_container">#52461A</color>
+    <color name="santap_on_tertiary_container">#F5E2A7</color>
+    <color name="santap_error">#FFB4AB</color>
+    <color name="santap_on_error">#690005</color>
+    <color name="santap_error_container">#93000A</color>
+    <color name="santap_on_error_container">#FFDAD6</color>
+    <color name="santap_background">#1A110F</color>
+    <color name="santap_on_background">#F1DFDA</color>
+    <color name="santap_surface">#1A110F</color>
+    <color name="santap_on_surface">#F1DFDA</color>
+    <color name="santap_surface_variant">#53433E</color>
+    <color name="santap_on_surface_variant">#D8C2BA</color>
+    <color name="santap_outline">#A08D86</color>
 </resources>

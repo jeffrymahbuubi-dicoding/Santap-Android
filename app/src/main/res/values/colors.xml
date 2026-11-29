@@ -1,6 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="brand">#C2410C</color>
-    <color name="on_brand">#FFFFFF</color>
+    <color name="santap_primary">#C2410C</color>
+    <color name="santap_on_primary">#FFFFFF</color>
+    <color name="santap_primary_container">#FFDBCD</color>
+    <color name="santap_on_primary_container">#380D00</color>
+    <color name="santap_secondary">#77574B</color>
+    <color name="santap_on_secondary">#FFFFFF</color>
+    <color name="santap_secondary_container">#FFDBCE</color>
+    <color name="santap_on_secondary_container">#2C150D</color>
+    <color name="santap_tertiary">#6B5E2F</color>
+    <color name="santap_on_tertiary">#FFFFFF</color>
+    <color name="santap_tertiary_container">#F5E2A7</color>
+    <color name="santap_on_tertiary_container">#231B00</color>
+    <color name="santap_error">#BA1A1A</color>
+    <color name="santap_on_error">#FFFFFF</color>
+    <color name="santap_error_container">#FFDAD6</color>
+    <color name="santap_on_error_container">#410002</color>
+    <color name="santap_background">#FFF8F6</color>
+    <color name="santap_on_background">#231917</color>
+    <color name="santap_surface">#FFF8F6</color>
+    <color name="santap_on_surface">#231917</color>
+    <color name="santap_surface_variant">#F5DED6</color>
+    <color name="santap_on_surface_variant">#53433E</color>
+    <color name="santap_outline">#85736D</color>
     <color name="ic_launcher_background">#C2410C</color>
 </resources>

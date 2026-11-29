@@ -7,13 +7,13 @@ import id.santap.core.data.source.remote.response.RestaurantDetailBody
 import id.santap.core.data.source.remote.response.RestaurantResponse
 import id.santap.core.domain.model.ErrorType
 import java.io.IOException
-import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import retrofit2.HttpException
 
-class RemoteDataSource(private val apiService: ApiService) {
+class RemoteDataSource(private val apiService: ApiService, private val ioDispatcher: CoroutineDispatcher) {
 
     fun getRestaurants(): Flow<ApiResponse<List<RestaurantResponse>>> = call {
         val response = apiService.getRestaurants()
@@ -58,7 +58,7 @@ class RemoteDataSource(private val apiService: ApiService) {
                 ApiResponse.Error(ErrorType.SERVER)
             }
         )
-    }.flowOn(Dispatchers.IO)
+    }.flowOn(ioDispatcher)
 
     private companion object {
         const val HTTP_NOT_FOUND = 404

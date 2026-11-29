@@ -11,6 +11,7 @@ class LocalDataSource(private val restaurantDao: RestaurantDao, private val favo
     fun getRestaurants(): Flow<List<RestaurantEntity>> = restaurantDao.observeAll()
 
     suspend fun replaceRestaurants(restaurants: List<RestaurantEntity>) {
+        if (restaurants.isEmpty()) return
         restaurantDao.replaceAll(restaurants)
     }
 

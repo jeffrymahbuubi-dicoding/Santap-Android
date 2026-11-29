@@ -1,7 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.Santap" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="colorPrimary">@color/brand</item>
-        <item name="colorOnPrimary">@color/on_brand</item>
+        <item name="colorPrimary">@color/santap_primary</item>
+        <item name="colorOnPrimary">@color/santap_on_primary</item>
+        <item name="colorPrimaryContainer">@color/santap_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/santap_on_primary_container</item>
+        <item name="colorSecondary">@color/santap_secondary</item>
+        <item name="colorOnSecondary">@color/santap_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/santap_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/santap_on_secondary_container</item>
+        <item name="colorTertiary">@color/santap_tertiary</item>
+        <item name="colorOnTertiary">@color/santap_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/santap_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/santap_on_tertiary_container</item>
+        <item name="colorError">@color/santap_error</item>
+        <item name="colorOnError">@color/santap_on_error</item>
+        <item name="colorErrorContainer">@color/santap_error_container</item>
+        <item name="colorOnErrorContainer">@color/santap_on_error_container</item>
+        <item name="android:colorBackground">@color/santap_background</item>
+        <item name="colorOnBackground">@color/santap_on_background</item>
+        <item name="colorSurface">@color/santap_surface</item>
+        <item name="colorOnSurface">@color/santap_on_surface</item>
+        <item name="colorSurfaceVariant">@color/santap_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/santap_on_surface_variant</item>
+        <item name="colorOutline">@color/santap_outline</item>
     </style>
 </resources>

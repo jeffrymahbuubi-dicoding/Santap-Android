@@ -1,5 +1,6 @@
 package id.santap.core.data
 
+import id.santap.core.data.fake.CountingDispatcher
 import id.santap.core.data.fake.FakeApiService
 import id.santap.core.data.fake.FakeFavoriteDao
 import id.santap.core.data.fake.FakeRestaurantDao
@@ -32,8 +33,9 @@ class RestaurantRepositoryTest {
     private val api = FakeApiService()
     private val restaurantDao = FakeRestaurantDao()
     private val favoriteDao = FakeFavoriteDao()
+    private val dispatcher = CountingDispatcher()
     private val repository = RestaurantRepository(
-        RemoteDataSource(api),
+        RemoteDataSource(api, dispatcher),
         LocalDataSource(restaurantDao, favoriteDao)
     )
 
@@ -108,6 +110,69 @@ class RestaurantRepositoryTest {
         val error = emitted.last() as Resource.Error
         assertEquals(ErrorType.SERVER, error.type)
         assertEquals(null, error.data)
+    }
+
+    @Test
+    fun emptyAnswerKeepsTheCachedRows() = runTest {
+        restaurantDao.seed(cached)
+        api.onList = { RestaurantListResponse(restaurants = emptyList()) }
+
+        val emitted = repository.getRestaurants(forceRefresh = true).take(2).toList()
+
+        assertEquals(1, api.listCalls)
+        assertEquals(0, restaurantDao.replaceCount)
+        assertEquals(listOf("c1", "c2"), (emitted[1] as Resource.Success).data.map { it.id })
+        assertEquals(listOf("c1", "c2"), restaurantDao.observeAll().first().map { it.id })
+    }
+
+    @Test
+    fun emptyAnswerWithoutCacheIsAnEmptySuccessAndWritesNothing() = runTest {
+        api.onList = { RestaurantListResponse(restaurants = emptyList()) }
+
+        val emitted = repository.getRestaurants().take(2).toList()
+
+        assertTrue(emitted[0] is Resource.Loading)
+        assertEquals(Resource.Success(emptyList<Restaurant>()), emitted[1])
+        assertEquals(0, restaurantDao.replaceCount)
+    }
+
+    @Test
+    fun answerWithOnlyUnusableRowsKeepsTheCache() = runTest {
+        restaurantDao.seed(cached)
+        api.onList = { RestaurantListResponse(restaurants = listOf(RestaurantResponse(id = null, name = null))) }
+
+        val emitted = repository.getRestaurants(forceRefresh = true).take(2).toList()
+
+        assertEquals(0, restaurantDao.replaceCount)
+        assertEquals(listOf("c1", "c2"), (emitted[1] as Resource.Success).data.map { it.id })
+    }
+
+    @Test
+    fun errorKeepsTheCachedRowsInTheDatabase() = runTest {
+        restaurantDao.seed(cached)
+        api.onList = { throw httpError(500) }
+
+        repository.getRestaurants(forceRefresh = true).toList()
+
+        assertEquals(0, restaurantDao.replaceCount)
+        assertEquals(listOf("c1", "c2"), restaurantDao.observeAll().first().map { it.id })
+    }
+
+    @Test
+    fun remoteCallsRunOnTheInjectedDispatcher() = runTest {
+        api.onList = { RestaurantListResponse(restaurants = apiRows()) }
+        api.onSearch = { RestaurantSearchResponse(founded = 2, restaurants = apiRows()) }
+        api.onDetail = { RestaurantDetailResponse(restaurant = RestaurantDetailBody(id = it, name = "Kafe")) }
+
+        repository.getRestaurants().take(2).toList()
+        val afterList = dispatcher.dispatchCount
+        repository.searchRestaurants("kafe").toList()
+        val afterSearch = dispatcher.dispatchCount
+        repository.getRestaurantDetail("r1").toList()
+
+        assertTrue(afterList > 0)
+        assertTrue(afterSearch > afterList)
+        assertTrue(dispatcher.dispatchCount > afterSearch)
     }
 
     @Test

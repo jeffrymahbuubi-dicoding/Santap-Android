@@ -5,17 +5,16 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
-import id.santap.app.MainActivity
+import id.santap.app.MainNavigationDirections
 import id.santap.app.R as AppR
+import id.santap.app.navigation.navigateFrom
 import id.santap.core.ui.RestaurantAdapter
 import id.santap.favorite.databinding.FragmentFavoriteBinding
-import id.santap.favorite.di.favoriteModule
+import id.santap.favorite.di.FavoriteFeature
 import org.koin.androidx.viewmodel.ext.android.viewModel
-import org.koin.core.context.loadKoinModules
 
 class FavoriteFragment : Fragment() {
 
@@ -26,7 +25,7 @@ class FavoriteFragment : Fragment() {
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
-        loadKoinModules(favoriteModule)
+        FavoriteFeature.load()
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
@@ -37,9 +36,9 @@ class FavoriteFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         val adapter = RestaurantAdapter { item ->
-            findNavController().navigate(
-                AppR.id.navigation_detail,
-                bundleOf(MainActivity.ARG_RESTAURANT_ID to item.id)
+            findNavController().navigateFrom(
+                AppR.id.navigation_favorite,
+                MainNavigationDirections.actionGlobalDetail(item.id)
             )
         }
         binding.rvFavorite.adapter = adapter

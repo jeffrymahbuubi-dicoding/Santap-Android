@@ -44,8 +44,4 @@ class MainActivity : AppCompatActivity() {
             ViewCompat.requestApplyInsets(binding.root)
         }
     }
-
-    companion object {
-        const val ARG_RESTAURANT_ID = "restaurantId"
-    }
 }
