@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Santap</string>
+    <string name="title_home">Beranda</string>
+    <string name="title_favorite">Favorit</string>
+    <string name="search_hint">Cari restoran</string>
+    <string name="message_no_connection">Tidak ada koneksi internet. Periksa jaringan Anda.</string>
+    <string name="message_server_error">Gagal memuat data. Silakan coba lagi.</string>
+    <string name="message_not_found">Restoran tidak ditemukan.</string>
+    <string name="message_search_empty">Tidak ada restoran yang cocok.</string>
+    <string name="message_empty">Belum ada restoran.</string>
+    <string name="message_favorite_empty">Belum ada restoran favorit.</string>
+    <string name="action_retry">Coba lagi</string>
+    <string name="favorite_add">Tambah ke favorit</string>
+    <string name="favorite_remove">Hapus dari favorit</string>
+    <string name="detail_location">%1$s · %2$s</string>
+    <string name="heading_description">Deskripsi</string>
+    <string name="heading_foods">Makanan</string>
+    <string name="heading_drinks">Minuman</string>
+    <string name="heading_reviews">Ulasan</string>
+    <string name="content_description_back">Kembali</string>
+    <string name="content_description_empty">Ilustrasi daftar kosong</string>
+</resources>

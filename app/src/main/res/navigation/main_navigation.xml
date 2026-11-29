@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main_navigation"
+    app:startDestination="@id/navigation_home">
+
+    <fragment
+        android:id="@+id/navigation_home"
+        android:name="id.santap.app.home.HomeFragment"
+        android:label="@string/title_home" />
+
+    <fragment
+        android:id="@+id/navigation_favorite"
+        android:name="id.santap.favorite.FavoriteFragment"
+        android:label="@string/title_favorite"
+        app:moduleName="favorite" />
+
+    <fragment
+        android:id="@+id/navigation_detail"
+        android:name="id.santap.app.detail.DetailFragment"
+        android:label="@string/app_name">
+        <argument
+            android:name="restaurantId"
+            app:argType="string" />
+    </fragment>
+</navigation>

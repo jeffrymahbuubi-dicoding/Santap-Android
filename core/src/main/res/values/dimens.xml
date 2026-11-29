@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="item_margin">16dp</dimen>
+    <dimen name="item_spacing">4dp</dimen>
+    <dimen name="item_text_start">12dp</dimen>
+    <dimen name="item_image_size">88dp</dimen>
+    <dimen name="item_image_corner">12dp</dimen>
+    <dimen name="item_star_padding">4dp</dimen>
+</resources>

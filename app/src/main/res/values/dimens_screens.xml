@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="space_small">8dp</dimen>
+    <dimen name="space_medium">12dp</dimen>
+    <dimen name="detail_image_max_width">480dp</dimen>
+    <dimen name="fab_clearance">88dp</dimen>
+</resources>
