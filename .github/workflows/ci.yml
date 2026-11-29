@@ -56,7 +56,8 @@ jobs:
         run: |
           tasks=""
           for m in app core favorite; do
-            if [ -n "$(find "$m/src/test" -name '*.kt' 2>/dev/null | head -n 1)" ]; then
+            if grep -q "enableUnitTestCoverage = true" "$m/build.gradle.kts" &&
+              [ -n "$(find "$m/src/test" -name '*.kt' 2>/dev/null | head -n 1)" ]; then
               tasks="$tasks :$m:createDebugUnitTestCoverageReport"
             fi
           done
