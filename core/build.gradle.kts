@@ -16,10 +16,19 @@ android {
 
     buildTypes {
         debug {
+            isMinifyEnabled = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
             enableUnitTestCoverage = true
         }
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
         }
     }
     compileOptions {
@@ -29,6 +38,19 @@ android {
     buildFeatures {
         viewBinding = true
         buildConfig = true
+    }
+}
+
+// AGP 8.4 and later hand the R8-shrunk classes of a minified library to its consumers and to its own unit tests (AGP 8.4.0
+// release notes, "Library classes are shrunk"). JaCoCo matches a coverage record to a class by a checksum of its bytes, so
+// the report of the unit tests only counts when the tests run on the compiled classes the report reads.
+tasks.withType<Test>().matching { it.name == "testDebugUnitTest" }.configureEach {
+    val compiledClasses = files(
+        tasks.named("compileDebugKotlin").map { it.outputs.files },
+        tasks.named("compileDebugJavaWithJavac").map { it.outputs.files }
+    )
+    doFirst {
+        classpath = classpath.filter { "runtime_library_classes_jar" !in it.path } + compiledClasses
     }
 }
 
